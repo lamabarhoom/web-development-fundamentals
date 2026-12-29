@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #111827;
+    --bg-secondary: #1F2937;
+    --card-bg: #374151;
+    --accent: #60A5FA;
+    --text-primary: #F9FAFB;
+    --text-secondary: #D1D5DB;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding-top: 80px;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem 3rem;
+
+    background-color: var(--bg-secondary);
+
+    z-index: 1000;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+#hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+#hero h2 {
+    font-size: 3rem;
+}
+
+#hero p {
+    max-width: 600px;
+    color: var(--text-secondary);
+}
+
+button {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+}
+
+#features {
+    padding: 5rem 3rem;
+    background-color: var(--bg-secondary);
+}
+
+#features h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.feature-card span {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+#testimonial {
+    padding: 5rem 3rem;
+}
+
+#testimonial h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.testimonial-container {
+    display: flex;
+    gap: 2rem;
+}
+
+.testimonial-card {
+    flex: 1;
+
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.testimonial-card p {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+#pricing {
+    padding: 5rem 3rem;
+    background-color: var(--bg-secondary);
+}
+
+#pricing h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.price-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.price-card p {
+    margin: 1rem 0;
+}
+
+.price-card ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+footer {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background-color: var(--bg-secondary);
+    text-align: center;
+    gap: 0.5rem;
+}

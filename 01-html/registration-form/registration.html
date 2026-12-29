@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="/registered" method="POST">
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label for="name">name</label>
+        <input
+          type="text"
+          id="name"
+          name="full_name"
+          required
+          placeholder="Your full name"
+        />
+        <label for="email">email</label>
+        <input
+          type="email"
+          id="email"
+          name="email_address"
+          required
+          placeholder="Email"
+        />
+        <input type="radio" required id="male" name="gender" value="male" />
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female" />
+        <label for="female">Female</label>
+        <label for="birthday">Date of birth</label>
+        <input type="date" required id="birthday" name="birth" />
+      </fieldset>
+      <fieldset>
+        <legend>Additional Information</legend>
+        <label for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Select a country</option>
+          <option value="palestine">Palestine</option>
+          <option value="jordan">Jordan</option>
+          <option value="syria">Syria</option>
+          <option value="lebanon">Lebanon</option>
+          <option value="iraq">Iraq</option>
+        </select>
+        <label for="city">City</label>
+        <input id="city" type="text" name="city" list="cities" />
+        <datalist id="cities">
+          <option value="gaza">Gaza</option>
+          <option value="ramallah">Ramallah</option>
+          <option value="khalil">Khalil</option>
+        </datalist>
+        <label for="phone">Phone</label>
+        <input
+          type="tel"
+          required
+          pattern="\d{3}-\d{3}-\d{4}"
+          name="phone"
+          id="phone"
+          title="Format: 059-123-4567"
+        />
+        <label for="color">Color</label>
+        <input type="color" id="color" name="color" value="#00bcd4" />
+        <label for="link">LinkedIn Link</label>
+        <input
+          type="url"
+          id="link"
+          name="link"
+          placeholder="https://example.com"
+        />
+        <label for="rating">Rating</label>
+        <input
+          type="range"
+          id="rating"
+          name="rating"
+          min="1"
+          max="10"
+          value="5"
+        />
+        <input type="checkbox" id="terms" name="terms" required />
+        <label for="terms">I agree to the Terms and Conditions</label>
+      </fieldset>
+      <fieldset>
+        <legend>Account Settings</legend>
+        <label for="password">Password</label>
+        <input
+          type="password"
+          required
+          placeholder="Enter your password"
+          id="password"
+          name="password"
+          minlength="12"
+        />
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" required name="confirmation" />
+        <label for="bio">BIO</label>
+        <textarea
+          id="bio"
+          placeholder="Type here!"
+          rows="5"
+          name="bio"
+        ></textarea>
+      </fieldset>
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

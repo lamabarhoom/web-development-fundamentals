@@ -1,0 +1,100 @@
+:root {
+    --primary: #00d4ff;
+    --secondary: #8a2be2;
+    --bg: #050510;
+    --card-bg: #101025;
+    --text: #ffffff;
+    --transition-standard: all 0.3s ease;
+}
+
+.theme-input:checked ~ .content-wrapper {
+    --bg: #f4f7f6;
+    --card-bg: #ffffff;
+    --text: #1a1a1a;
+    --primary: #0077ff;
+    --secondary: #5500ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.5s; }
+
+.loader {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+    animation: hideLoader 1s forwards 1.5s;
+}
+.spinner {
+    width: 50px; height: 50px;
+    border: 5px solid rgba(255,255,255,0.1);
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hideLoader { to { opacity: 0; visibility: hidden; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+.fade-in { animation: fadeIn 1.5s ease; }
+.slide-up { animation: slideUp 1s ease-out both; }
+
+.content-wrapper { text-align: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 30px 0; }
+.logo { font-size: 24px; font-weight: bold; color: var(--primary); }
+
+.theme-input { display: none; }
+.toggle-btn { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.toggle-icon { width: 45px; height: 22px; background: #333; border-radius: 15px; position: relative; }
+.toggle-icon::after {
+    content: ''; position: absolute; width: 18px; height: 18px;
+    background: white; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s;
+}
+.theme-input:checked ~ .content-wrapper .toggle-icon::after { transform: translateX(23px); }
+
+.profile-container {
+    width: 180px; height: 180px; margin: 40px auto;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: linear-gradient(var(--primary), var(--secondary));
+    padding: 5px;
+}
+.profile-container img { width: 100%; height: 100%; object-fit: cover; clip-path: inherit; }
+.pulse { animation: pulse 3s infinite ease-in-out; }
+
+.skills-section { max-width: 600px; margin: 60px auto; }
+.skill-item { margin-bottom: 25px; text-align: left; }
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; }
+.progress-bar { background: rgba(128, 128, 128, 0.2); height: 10px; border-radius: 5px; overflow: hidden; }
+.progress { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0; }
+.html { width: 90%; animation: fillBar 2s forwards 1.5s; }
+.animations { width: 85%; animation: fillBar 2s forwards 1.5s; }
+@keyframes fillBar { from { width: 0; } }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 40px 0; }
+.card {
+    background: var(--card-bg); border-radius: 20px; overflow: hidden;
+    position: relative; transition: var(--transition-standard);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+.card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2); }
+
+.card img {
+    width: 100%; height: 250px; object-fit: cover;
+    transition: var(--transition-standard);
+    filter: brightness(0.8) contrast(1.1);
+}
+
+.card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(transparent, var(--secondary));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 25px; opacity: 0; transition: opacity 0.4s ease;
+}
+
+.card:hover .overlay { opacity: 1; }
+.card:hover img { transform: scale(1.1); filter: brightness(1); }
+
+h2 { margin-bottom: 20px; font-size: 32px; }
